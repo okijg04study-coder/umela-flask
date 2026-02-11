@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>➕ Tambah Produk</h2>
+    <p class="page-subtitle">Tambahkan produk baru ke dalam aplikasi Umela</p>
+</div>
+
+<div class="card-form">
+
+<form method="post" enctype="multipart/form-data" class="form-grid">
+
+    <div class="form-group">
+        <label>Nama Produk</label>
+        <input type="text" name="nama" placeholder="Masukkan nama produk" required>
+    </div>
+
+    <div class="form-group">
+        <label>Harga</label>
+        <input type="number" name="harga" placeholder="Contoh: 15000" required>
+    </div>
+
+    <div class="form-group">
+        <label>Stok</label>
+        <input type="number" name="stok" value="0" min="0" required>
+    </div>
+
+    <div class="form-group">
+        <label>Kategori</label>
+        <select name="kategori_id" required>
+            <option value="">-- Pilih Kategori --</option>
+            {% for k in daftar_kategori %}
+                <option value="{{ k.id }}">{{ k.nama }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group full">
+        <label>Deskripsi</label>
+        <textarea name="deskripsi" rows="4"
+                  placeholder="Tuliskan deskripsi produk..."></textarea>
+    </div>
+
+    <div class="form-group full">
+        <label>Foto Produk</label>
+        <input type="file" name="foto" accept="image/*">
+    </div>
+
+    <div class="form-actions full">
+        <button type="submit" class="btn-primary">
+            💾 Simpan Produk
+        </button>
+
+        <a href="{{ url_for('produk.list_produk') }}" class="btn-secondary">
+            Batal
+        </a>
+    </div>
+
+</form>
+
+</div>
+
+{% endblock %}

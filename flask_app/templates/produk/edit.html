@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>✏️ Edit Produk</h2>
+    <p class="page-subtitle">Perbarui data produk pada aplikasi Umela</p>
+</div>
+
+<div class="card-form">
+
+<form method="post" enctype="multipart/form-data" class="form-grid">
+
+    <div class="form-group">
+        <label>Nama Produk</label>
+        <input type="text"
+               name="nama"
+               value="{{ produk.nama }}"
+               required>
+    </div>
+
+    <div class="form-group">
+        <label>Harga</label>
+        <input type="number"
+               name="harga"
+               value="{{ produk.harga }}"
+               required>
+    </div>
+
+    <div class="form-group">
+        <label>Stok</label>
+        <input type="number"
+               name="stok"
+               value="{{ produk.stok }}"
+               min="0"
+               required>
+    </div>
+
+    <div class="form-group">
+        <label>Kategori</label>
+        <select name="kategori_id" required>
+            {% for k in daftar_kategori %}
+                <option value="{{ k.id }}"
+                    {% if produk.kategori_id == k.id %}selected{% endif %}>
+                    {{ k.nama }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group full">
+        <label>Deskripsi</label>
+        <textarea name="deskripsi" rows="4">{{ produk.deskripsi }}</textarea>
+    </div>
+
+    <div class="form-group full">
+        <label>Foto Produk</label>
+
+        {% if produk.foto %}
+            <div style="margin-bottom:10px">
+                <img src="{{ url_for('static', filename='uploads/' ~ produk.foto) }}"
+                     style="max-width:150px;border-radius:8px;border:1px solid #eee;">
+            </div>
+        {% endif %}
+
+        <input type="file" name="foto" accept="image/*">
+        <small style="color:#777">
+            Kosongkan jika tidak ingin mengganti foto
+        </small>
+    </div>
+
+    <div class="form-actions full">
+        <button type="submit" class="btn-primary">
+            💾 Simpan Perubahan
+        </button>
+
+        <a href="{{ url_for('produk.list_produk') }}" class="btn-secondary">
+            Batal
+        </a>
+    </div>
+
+</form>
+
+</div>
+
+{% endblock %}

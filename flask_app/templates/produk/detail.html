@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="detail-wrapper">
+
+    <!-- kiri : gambar -->
+    <div class="detail-image">
+        {% if produk.foto %}
+            <img src="{{ url_for('static', filename='uploads/' ~ produk.foto) }}">
+        {% endif %}
+    </div>
+
+    <!-- kanan : info -->
+    <div class="detail-info">
+
+        <div class="detail-title">
+            {{ produk.nama }}
+        </div>
+
+        <div class="detail-price">
+            Rp {{ produk.harga }}
+        </div>
+
+        {% if produk.deskripsi %}
+            <div class="detail-desc">
+                {{ produk.deskripsi }}
+            </div>
+        {% endif %}
+
+        {% if session.get("role") != "admin" %}
+
+        <div class="detail-action">
+
+            <form method="post"
+                  action="{{ url_for('cart.add_to_cart', produk_id=produk.id) }}">
+                <button type="submit" class="btn-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Keranjang
+                </button>
+            </form>
+
+            <form action="{{ url_for('order.buy_now', produk_id=produk.id) }}"
+                  method="post"
+                  onsubmit="return confirm('Yakin ingin langsung checkout produk ini?')">
+
+                <input type="number"
+                       name="qty"
+                       value="1"
+                       min="1"
+                       class="qty-input">
+
+                <button type="submit" class="btn-buy">
+                    <i class="fa-solid fa-bolt"></i>
+                    Checkout
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+        {% if session.get("role") == "admin" %}
+
+        <div class="detail-admin">
+
+            <a href="{{ url_for('produk.edit_produk', produk_id=produk.id) }}">
+                <i class="fa-solid fa-pen"></i>
+                Edit
+            </a>
+
+            <form method="post"
+                  action="{{ url_for('produk.hapus_produk', produk_id=produk.id) }}"
+                  style="display:inline">
+
+                <button type="submit"
+                        onclick="return confirm('Hapus produk?')">
+                    <i class="fa-solid fa-trash"></i>
+                    Hapus
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

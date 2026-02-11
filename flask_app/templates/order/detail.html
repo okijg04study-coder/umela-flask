@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="order-detail-card">
+
+    <div class="order-detail-title">
+        Detail Pesanan
+    </div>
+
+    <div class="order-meta">
+        <div>
+            <b>ID Pesanan</b><br>
+            #{{ order.id }}
+        </div>
+
+        <div>
+            <b>Tanggal</b><br>
+            {{ order.created_at.strftime('%d-%m-%Y %H:%M') }}
+        </div>
+
+        <div>
+            <b>Total</b><br>
+            Rp {{ order.total }}
+        </div>
+    </div>
+
+</div>
+
+<table class="order-item-table">
+    <thead>
+        <tr>
+            <th>Produk</th>
+            <th>Harga</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in order.items %}
+        <tr>
+
+            <td>
+                <div class="order-product">
+                    {% if item.foto %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ item.foto) }}">
+                    {% endif %}
+                    <span>{{ item.nama_produk }}</span>
+                </div>
+            </td>
+
+            <td>Rp {{ item.harga }}</td>
+            <td>{{ item.qty }}</td>
+            <td>Rp {{ item.harga * item.qty }}</td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

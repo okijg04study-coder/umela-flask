@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Tambah Kategori</h2>
+
+<form method="post">
+    <label>Nama Kategori</label><br>
+    <input type="text" name="nama" required><br><br>
+
+    <button type="submit">Simpan</button>
+    <a href="{{ url_for('kategori.list_kategori') }}">Batal</a>
+</form>
+{% endblock %}

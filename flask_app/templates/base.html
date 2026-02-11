@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+    <title>Umela</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="app-header">
+    <div class="header-inner">
+
+        <!-- kiri : brand + back -->
+        <div class="header-left">
+
+            {% if request.endpoint != 'produk.list_produk' %}
+                <a href="{{ url_for('produk.list_produk') }}" class="header-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            {% endif %}
+            <a href="{{ url_for('produk.list_produk') }}" class="brand">
+                Umela
+            </a>
+
+        </div>
+
+        <!-- tengah : menu -->
+        <div class="header-center">
+
+            {% if session.get("role") == "user" %}
+                <a href="{{ url_for('cart.index') }}" class="header-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Keranjang
+                </a>
+                <a href="{{ url_for('order.index') }}" class="header-link">
+                    <i class="fa-solid fa-receipt"></i>
+                    Pesanan
+                </a>
+            {% endif %}
+
+            {% if session.get("role") == "admin" %}
+                <a href="{{ url_for('produk.tambah_produk') }}" class="header-link">
+                    <i class="fa-solid fa-plus"></i>
+                    Produk
+                </a>
+
+                <a href="{{ url_for('kategori.list_kategori') }}" class="header-link">
+                    <i class="fa-solid fa-tags"></i>
+                    Kategori
+                </a>
+            {% endif %}
+
+        </div>
+
+        <!-- kanan : user -->
+        <div class="header-right">
+
+            {% if session.get("user_id") %}
+
+                <div class="user-box">
+                    <div class="user-avatar">
+                        {{ session.get("username")[0]|upper }}
+                    </div>
+
+                    <span>{{ session.get("username") }}</span>
+
+                    <a href="{{ url_for('auth.logout') }}" class="header-link">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </a>
+                </div>
+
+            {% else %}
+
+                <a href="{{ url_for('auth.login') }}" class="header-link">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Login
+                </a>
+
+                <a href="{{ url_for('auth.register') }}" class="header-link">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Signup
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="main-container">
+        {% for msg in messages %}
+            <div class="flash">{{ msg }}</div>
+        {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<div class="main-container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

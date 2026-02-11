@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="order-title">Daftar Pesanan</h2>
+
+{% if orders %}
+
+<table class="order-table">
+    <thead>
+        <tr>
+            <th>ID Pesanan</th>
+            <th>Tanggal</th>
+            <th>Total</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+
+    {% for o in orders %}
+        <tr>
+            <td>#{{ o.id }}</td>
+            <td>{{ o.created_at }}</td>
+            <td>Rp {{ o.total }}</td>
+            <td>
+                <a href="{{ url_for('order.detail', order_id=o.id) }}"
+                   class="btn-order-detail">
+                    <i class="fa-solid fa-eye"></i>
+                    Detail
+                </a>
+            </td>
+        </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<div class="order-empty">
+    <i class="fa-regular fa-clipboard"
+       style="font-size:36px;color:#fdba74;"></i>
+    <p style="margin-top:10px;">
+        Belum ada pesanan.
+    </p>
+</div>
+
+{% endif %}
+
+{% endblock %}

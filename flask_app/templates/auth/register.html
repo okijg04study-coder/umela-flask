@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <h2 class="auth-title">Daftar Akun</h2>
+        <div class="auth-subtitle">
+            Buat akun baru untuk mulai berbelanja
+        </div>
+
+        <form method="post" class="auth-form">
+
+            <p>
+                <input type="text" name="username" placeholder="Username" required>
+            </p>
+
+            <p class="password-field">
+                <input type="password" name="password" id="registerPassword" placeholder="Password" required>
+                    <span class="toggle-password" onclick="toggleRegisterPassword()">
+                        <i class="fa-solid fa-eye" id="registerEye"></i>
+                    </span>
+            </p>
+
+            <button type="submit" class="btn-auth">Daftar</button>
+        </form>
+
+        <div class="auth-footer">
+            Sudah punya akun?
+            <a href="{{ url_for('auth.login') }}">Login</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function toggleRegisterPassword() {
+    const input = document.getElementById("registerPassword");
+    const icon  = document.getElementById("registerEye");
+
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+
+{% endblock %}

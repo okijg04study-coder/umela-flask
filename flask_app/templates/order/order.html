@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Detail Pesanan</h2>
+
+<p>
+    ID Pesanan : {{ order.id }} <br>
+    Tanggal    : {{ order.created_at }} <br>
+    Total      : Rp {{ order.total }}
+</p>
+
+<hr>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Nama Produk</th>
+        <th>Harga</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+    </tr>
+
+    {% for item in order.items %}
+    <tr>
+        <td>{{ item.nama_produk }}</td>
+        <td>{{ item.harga }}</td>
+        <td>{{ item.qty }}</td>
+        <td>{{ item.harga * item.qty }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

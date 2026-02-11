@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form method="get"
+      action="{{ url_for('produk.list_produk') }}"
+      class="catalog-filter">
+
+    <select name="kategori_id" onchange="this.form.submit()">
+        <option value="">Semua Kategori</option>
+        {% for k in daftar_kategori %}
+            <option value="{{ k.id }}"
+                {% if kategori_aktif and kategori_aktif|int == k.id %}
+                    selected
+                {% endif %}
+            >
+                {{ k.nama }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <input type="text"
+           name="q"
+           placeholder="Cari produk di Umela..."
+           value="{{ keyword or '' }}">
+
+    <button type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Cari
+    </button>
+</form>
+
+<div class="product-grid">
+
+{% for p in daftar_produk %}
+
+<div class="product-card">
+
+    <a href="{{ url_for('produk.detail_produk', produk_id=p.id) }}">
+        {% if p.foto %}
+            <img src="{{ url_for('static', filename='uploads/' ~ p.foto) }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='img/no-image.png') }}">
+        {% endif %}
+    </a>
+
+    <div class="product-card-body">
+
+        <a class="product-name"
+           href="{{ url_for('produk.detail_produk', produk_id=p.id) }}">
+            {{ p.nama }}
+        </a>
+
+        <div class="product-price">
+            Rp {{ p.harga }}
+        </div>
+
+        {% if session.get("role") == "admin" %}
+        <div class="admin-action">
+
+            <a href="{{ url_for('produk.edit_produk', produk_id=p.id) }}">
+                <i class="fa-solid fa-pen"></i>
+                Edit
+            </a>
+
+            <form action="{{ url_for('produk.hapus_produk', produk_id=p.id) }}"
+                  method="post"
+                  style="display:inline">
+                <button type="submit"
+                        onclick="return confirm('Hapus produk?')">
+                    <i class="fa-solid fa-trash"></i>
+                    Hapus
+                </button>
+            </form>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

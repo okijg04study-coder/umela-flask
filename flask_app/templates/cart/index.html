@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Keranjang Belanja</h2>
+
+{% if cart %}
+
+<table border="1" cellpadding="8">
+<tr>
+    <th>Foto</th>
+    <th>Pilih</th>
+    <th>Produk</th>
+    <th>Harga</th>
+    <th>Qty</th>
+    <th>Subtotal</th>
+    <th>Aksi</th>
+</tr>
+
+{% for pid, item in cart.items() %}
+<tr class="cart-row"
+    data-harga="{{ item.harga }}"
+    data-qty="{{ item.qty }}">
+
+    <td>
+        {% if item.foto %}
+        <img src="{{ url_for('static', filename='uploads/' ~ item.foto) }}" width="60">
+        {% endif %}
+    </td>
+
+    <td align="center">
+        <input type="checkbox"
+               class="check-item"
+               name="produk_ids"
+               value="{{ pid }}"
+               form="form-checkout">
+    </td>
+
+    <td>{{ item.nama }}</td>
+    <td>Rp {{ item.harga }}</td>
+
+    <td>
+        <form method="post"
+              action="{{ url_for('cart.update_qty', produk_id=pid) }}">
+
+            <input type="number"
+                   name="qty"
+                   value="{{ item.qty }}"
+                   min="1"
+                   style="width:60px">
+
+            <button type="submit">Update</button>
+        </form>
+    </td>
+
+    <td>
+        Rp {{ item.harga * item.qty }}
+    </td>
+
+    <td>
+        <form method="post"
+              action="{{ url_for('cart.remove_item', produk_id=pid) }}"
+              onsubmit="return confirm('Hapus item ini?')">
+
+            <button type="submit">Hapus</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+<b>Total terpilih :
+    Rp <span id="total-terpilih">0</span>
+</b>
+
+<br><br>
+
+<form id="form-checkout"
+      action="{{ url_for('order.checkout') }}"
+      method="post">
+
+    <button type="submit">Checkout produk terpilih</button>
+</form>
+
+{% else %}
+<p>Keranjang masih kosong.</p>
+{% endif %}
+
+<script>
+function hitungTotal() {
+    let total = 0;
+
+    document.querySelectorAll(".cart-row").forEach(function(row) {
+
+        const checkbox = row.querySelector(".check-item");
+
+        if (checkbox.checked) {
+
+            const harga = parseInt(row.dataset.harga);
+            const qty   = parseInt(row.dataset.qty);
+
+            total += harga * qty;
+        }
+    });
+
+    document.getElementById("total-terpilih").innerText = total;
+}
+
+document.querySelectorAll(".check-item").forEach(function(cb){
+    cb.addEventListener("change", hitungTotal);
+});
+</script>
+
+{% endblock %}
